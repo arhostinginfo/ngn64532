@@ -589,3 +589,32 @@ body.gp-theme { font-size: 1rem; line-height: 1.6; }
 .gp-theme #news .gp-card-head .section-title { font-size: 1.7rem; line-height: 2rem; }
 @media (max-width: 767px) { .gp-theme #news .gp-card-head .section-title { font-size: 1.5rem; } }
 @media (min-width: 768px) and (max-width: 991px) { .gp-theme .gp-hero-text h1 { font-size: 3rem; } }
+
+/* ---- slider: the whole photo is visible, the text stands beside it and never over it ---- */
+body.gp-theme .gp-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; align-items: center; padding: 40px calc(max(0px, (100% - var(--container-max)) / 2) + 16px) 92px; }
+body.gp-theme .gp-hero-overlay { position: static; background: none !important; display: block; order: 1; }
+body.gp-theme .gp-hero-text { padding: 0; margin: 0; max-width: none; }
+body.gp-theme .gp-hero-text h1 { font-size: 2.6rem; line-height: 1.45; }
+body.gp-theme .gp-hero .carousel { order: 2; padding: 0; min-width: 0; margin: 0; }
+body.gp-theme .gp-hero .carousel:not(:has(.carousel-item)) { display: none; }
+body.gp-theme .gp-hero .carousel-inner { border-radius: 0; }
+body.gp-theme .gp-hero .carousel-item { padding-bottom: 52px; }
+/* a soft copy of the same photo fills the space around narrow or wide photos */
+body.gp-theme .gp-hero .carousel-item::before { content: ""; position: absolute; inset: 0 0 52px; background: var(--gp-indigo-soft) var(--photo) center / cover no-repeat; filter: blur(22px) brightness(.8); clip-path: inset(0 round 16px); }
+body.gp-theme .gp-hero .carousel-inner img { position: relative; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 16px; }
+/* name and buttons sit below the photo */
+body.gp-theme .gp-hero .gp-slide-name { display: block; top: auto; bottom: 0; left: 0; right: auto; max-width: 48%; height: 40px; line-height: 40px; padding: 0; background: none !important; border-radius: 0; color: var(--gp-text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.gp-theme .gp-hero .carousel-control-prev, body.gp-theme .gp-hero .carousel-control-next { bottom: 0; }
+body.gp-theme .gp-hero .carousel-control-prev { right: 48px; } body.gp-theme .gp-hero .carousel-control-next { right: 0; }
+body.gp-theme .gp-hero .carousel-indicators { bottom: 8px; right: 100px; }
+@media (max-width: 991px) {
+    body.gp-theme .gp-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 16px; }
+    body.gp-theme .gp-hero .carousel { order: 0; }
+}
+@media (max-width: 767px) { body.gp-theme .gp-hero-text h1 { font-size: 2.15rem; } }
+
+/* text and slider are one section: a single framed card that holds both */
+body.gp-theme .gp-hero { width: calc(100% - 32px); max-width: calc(var(--container-max) - 32px); margin: 24px auto 0; padding: 32px; border: 1px solid var(--gp-border); border-radius: 20px; box-shadow: 0 8px 28px rgba(17, 24, 39, .1); }
+body.gp-theme.dark .gp-hero { background: var(--gp-surface); }
+body.gp-theme .gp-hero + .gp-stats { margin-top: 20px; }
+@media (max-width: 991px) { body.gp-theme .gp-hero { margin-top: 16px; padding: 16px 16px 24px; } }

@@ -7,9 +7,9 @@
              <div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
                  <div class="carousel-inner">
                      @foreach ($slider as $i => $data)
-                         <div class="carousel-item @if ($i == 0) active @endif">@if (!empty($data->name))<span class="gp-slide-name">{{ $data->name }}</span>@endif<img @if ($i > 0) loading="lazy" @endif
+                         <div class="carousel-item @if ($i == 0) active @endif" style="--photo: url('{{ asset('storage/' . ($data->photo ?? 'default.jpg')) }}')"><img @if ($i > 0) loading="lazy" @endif
                                  src="{{ asset('storage/' . ($data->photo ?? 'default.jpg')) }}" class="d-block w-100"
-                                 alt="{{ $data->name ?? 'image' }}"></div>
+                                 alt=""></div>
                      @endforeach
                  </div>
                  @if ($slider->count() > 1)
