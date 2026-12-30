@@ -27,3 +27,18 @@ body.gp-login::before { content: ""; position: fixed; inset: 0; z-index: -1; bac
 .gp-login-foot a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid #C5CBE6; border-radius: 999px; background: #fff; color: #0D1140; font-weight: 600; font-size: .9rem; text-decoration: none; }
 .gp-login-foot a:hover { background: #EEF1FA; }
 .gp-login .alert { border-radius: 10px; }
+
+/* professional theme: slate and teal */
+body.gp-login { background: #F4F6F9; }
+body.gp-login::before { background: url("../images/gp-village-footer.svg") center bottom / max(100%, 1100px) auto no-repeat; opacity: .45; }
+.gp-login-name, .gp-login-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; box-shadow: 0 8px 24px rgba(15, 23, 42, .08); }
+.gp-login-logo, .gp-login-btn { background: #0F766E; }
+.gp-login-btn:hover { background: #115E59; }
+.gp-login-name h1, .gp-login-card h2, .gp-login .form-label, .gp-login-foot a { color: #1E293B; }
+.gp-login-name p { background: #E6F4F2; color: #115E59; }
+.gp-login .input-group { border-color: #B6C2D1; border-radius: 8px; }
+.gp-login .input-group-text { color: #526075; }
+.gp-login .input-group:focus-within { border-color: #0F766E; box-shadow: 0 0 0 3px rgba(15, 118, 110, .28); }
+.gp-login-btn, .gp-login-foot a { border-radius: 8px; }
+.gp-login-foot a { border-color: #B6C2D1; }
+.gp-login-btn:focus-visible, .gp-login-foot a:focus-visible { outline-color: rgba(15, 118, 110, .28); }
