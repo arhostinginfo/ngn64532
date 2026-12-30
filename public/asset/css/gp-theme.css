@@ -639,3 +639,30 @@ body.gp-theme .gp-copy { margin-top: 12px; padding-top: 12px; }
 body.gp-theme .gp-foot-art { position: absolute; inset: 0; z-index: 0; height: auto; margin: 0; background-size: max(100%, 1100px) auto; background-repeat: no-repeat; background-position: center bottom; opacity: .3; pointer-events: none; }
 body.gp-theme .gp-foot-art { background-image: url("../images/gp-village-footer.svg") !important; }
 @media (max-width: 767px) { body.gp-theme .gp-copy { padding-left: 52px; padding-right: 52px; } }
+
+/* slider: text and photo are two cards of exactly the same height. The grid row sets the height,
+   so they stay equal for long names, larger text and every photo shape. Photos are shown whole. */
+body.gp-theme .gp-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: stretch; padding-top: 36px; }
+body.gp-theme .gp-hero .gp-hero-overlay, body.gp-theme .gp-hero .carousel { background: var(--gp-surface) !important; border: 0; border-radius: 16px; box-shadow: 0 12px 30px rgba(17, 24, 39, .14); }
+body.gp-theme .gp-hero .gp-hero-overlay { display: flex; align-items: center; padding: 28px 32px; }
+body.gp-theme .gp-hero-text { width: 100%; }
+body.gp-theme .gp-hero-text h1 { font-size: 2.2rem; }
+body.gp-theme .gp-hero .carousel { display: flex; flex-direction: column; padding: 12px 12px 64px; }
+body.gp-theme .gp-hero .carousel:not(:has(.carousel-item + .carousel-item)) { padding-bottom: 12px; }
+body.gp-theme .gp-hero .carousel-inner { flex: 1 1 auto; min-height: 300px; overflow: hidden; border-radius: 10px; background: var(--hero-bg); }
+body.gp-theme .gp-hero .carousel-item { position: absolute; inset: 0; height: auto; margin: 0; padding: 0; }
+body.gp-theme .gp-hero .carousel-inner img { width: 100% !important; height: 100%; max-height: none; object-fit: contain; background: none; border: 0; border-radius: 0; box-shadow: none; }
+body.gp-theme .gp-hero .carousel :is(.carousel-control-prev, .carousel-control-next) { bottom: 10px; background: var(--hero-bg) !important; box-shadow: none; }
+body.gp-theme .gp-hero .carousel .carousel-indicators { bottom: 18px; background: var(--hero-bg) !important; box-shadow: none; }
+@media (max-width: 991px) {
+    body.gp-theme .gp-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 20px; }
+    body.gp-theme .gp-hero .carousel-inner { min-height: 0; flex: none; height: 400px; }
+}
+@media (max-width: 767px) {
+    body.gp-theme .gp-hero .gp-hero-overlay { padding: 20px; }
+    body.gp-theme .gp-hero-text h1 { font-size: 1.9rem; }
+    body.gp-theme .gp-hero .carousel { padding: 8px 8px 60px; }
+    body.gp-theme .gp-hero .carousel-inner { height: 230px; }
+}
+body.gp-theme.dark .gp-hero .gp-hero-overlay, body.gp-theme.dark .gp-hero .carousel { background: #212850 !important; }
+body.gp-theme.dark .gp-hero .carousel :is(.carousel-control-prev, .carousel-control-next, .carousel-indicators) { background: #fff !important; }
