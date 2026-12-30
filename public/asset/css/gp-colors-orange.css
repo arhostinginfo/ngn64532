@@ -64,7 +64,7 @@ body.gp-theme:not(.dark) .gp-foot-nav i, body.gp-theme:not(.dark) .gp-foot-pills
 body.gp-theme:not(.dark) .gp-foot-pills span { background: #fff; }
 body.gp-theme:not(.dark) .gp-foot-emblem { filter: none; }
 body.gp-theme:not(.dark) .gp-copy { border-top-color: #EBC09C; }
-body.gp-theme:not(.dark) .gp-foot-art { background-image: url("../images/gp-village-orange.svg"); opacity: .6; }
+body.gp-theme:not(.dark) .gp-foot-art { background-image: url("../images/gp-village-orange.svg"); opacity: .4; }
 /* small screens: the text covers the whole photo, so the light layer must too */
 @media (max-width: 991.98px) {
     body.gp-theme:not(.dark) .gp-hero-overlay { background: linear-gradient(90deg, rgba(255, 238, 222, .96), rgba(255, 238, 222, .88)); }

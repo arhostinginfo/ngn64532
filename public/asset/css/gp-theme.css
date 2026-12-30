@@ -618,3 +618,13 @@ body.gp-theme .gp-hero { width: calc(100% - 32px); max-width: calc(var(--contain
 body.gp-theme.dark .gp-hero { background: var(--gp-surface); }
 body.gp-theme .gp-hero + .gp-stats { margin-top: 20px; }
 @media (max-width: 991px) { body.gp-theme .gp-hero { margin-top: 16px; padding: 16px 16px 24px; } }
+
+/* shorter footer: the village drawing stands behind the text, faint enough to read over */
+body.gp-theme footer { padding: 28px 0 16px; margin-top: 48px; }
+body.gp-theme footer > :not(.gp-foot-art) { position: relative; z-index: 1; }
+body.gp-theme .gp-foot-emblem { height: 48px; width: auto; }
+body.gp-theme .gp-foot-pills span { margin-bottom: 8px; }
+body.gp-theme .gp-copy { margin-top: 12px; padding-top: 12px; }
+body.gp-theme .gp-foot-art { position: absolute; inset: 0; z-index: 0; height: auto; margin: 0; background-size: max(100%, 1100px) auto; background-repeat: no-repeat; background-position: center bottom; opacity: .3; pointer-events: none; }
+body.gp-theme .gp-foot-art { background-image: url("../images/gp-village-footer.svg") !important; }
+@media (max-width: 767px) { body.gp-theme .gp-copy { padding-left: 52px; padding-right: 52px; } }
