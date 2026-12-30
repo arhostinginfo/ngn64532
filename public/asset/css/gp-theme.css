@@ -640,29 +640,44 @@ body.gp-theme .gp-foot-art { position: absolute; inset: 0; z-index: 0; height: a
 body.gp-theme .gp-foot-art { background-image: url("../images/gp-village-footer.svg") !important; }
 @media (max-width: 767px) { body.gp-theme .gp-copy { padding-left: 52px; padding-right: 52px; } }
 
-/* slider: text and photo are two cards of exactly the same height. The grid row sets the height,
-   so they stay equal for long names, larger text and every photo shape. Photos are shown whole. */
-body.gp-theme .gp-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: stretch; padding-top: 36px; }
-body.gp-theme .gp-hero .gp-hero-overlay, body.gp-theme .gp-hero .carousel { background: var(--gp-surface) !important; border: 0; border-radius: 16px; box-shadow: 0 12px 30px rgba(17, 24, 39, .14); }
-body.gp-theme .gp-hero .gp-hero-overlay { display: flex; align-items: center; padding: 28px 32px; }
-body.gp-theme .gp-hero-text { width: 100%; }
-body.gp-theme .gp-hero-text h1 { font-size: 2.2rem; }
-body.gp-theme .gp-hero .carousel { display: flex; flex-direction: column; padding: 12px 12px 64px; }
-body.gp-theme .gp-hero .carousel:not(:has(.carousel-item + .carousel-item)) { padding-bottom: 12px; }
-body.gp-theme .gp-hero .carousel-inner { flex: 1 1 auto; min-height: 300px; overflow: hidden; border-radius: 10px; background: var(--hero-bg); }
+/* slider: one full-width photo with the text on it. The photo fills the right two thirds, so it stays
+   clear and nearly uncut; its left edge melts into the dark shade that carries the white text. */
+body.gp-theme .gp-hero.gp-hero.gp-hero { --shade: 45, 18, 2; --hero-tint: #FFC48F; display: flex; align-items: center; min-height: 520px; padding: 40px calc(max(0px, (100% - var(--container-max)) / 2) + 16px) 86px; background: rgb(var(--shade)); }
+body.gp-theme .gp-hero.gp-hero::before, body.gp-theme .gp-hero.gp-hero::after { display: none; }
+body.gp-theme .gp-hero .carousel { position: absolute; inset: 0; z-index: 0; }
+body.gp-theme .gp-hero .carousel::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgb(var(--shade)) 36%, rgba(var(--shade), .84) 45%, rgba(var(--shade), .3) 54%, rgba(var(--shade), 0) 62%); }
+body.gp-theme .gp-hero .carousel-inner { position: absolute; inset: 0 0 0 36%; width: auto; height: auto; overflow: hidden; border-radius: 0; background: none; }
 body.gp-theme .gp-hero .carousel-item { position: absolute; inset: 0; height: auto; margin: 0; padding: 0; }
-body.gp-theme .gp-hero .carousel-inner img { width: 100% !important; height: 100%; max-height: none; object-fit: contain; background: none; border: 0; border-radius: 0; box-shadow: none; }
-body.gp-theme .gp-hero .carousel :is(.carousel-control-prev, .carousel-control-next) { bottom: 10px; background: var(--hero-bg) !important; box-shadow: none; }
-body.gp-theme .gp-hero .carousel .carousel-indicators { bottom: 18px; background: var(--hero-bg) !important; box-shadow: none; }
+body.gp-theme .gp-hero .carousel-inner img { width: 100% !important; height: 100%; max-width: none; max-height: none; object-fit: cover; background: none; border: 0; border-radius: 0; box-shadow: none; }
+/* upright, very wide or small pictures would be cut badly: shown whole on the right (class set in index.blade.php) */
+body.gp-theme .gp-hero .carousel-item.gp-whole { padding: 24px calc(max(0px, (100% - var(--container-max)) / 2) + 16px) 132px 17%; }
+body.gp-theme .gp-hero .carousel-item.gp-whole img { object-fit: contain; }
+body.gp-theme .gp-hero .carousel:has(.gp-whole.active)::after { background: none; }
+body.gp-theme .gp-hero .gp-hero-overlay { position: relative; z-index: 2; flex: 0 1 44%; pointer-events: none; }
+body.gp-theme .gp-hero .gp-hero-overlay :is(a, button) { pointer-events: auto; }
+body.gp-theme .gp-hero .gp-hero-text :is(h1, p, .gp-hero-link, .gp-hero-link i, .gp-more, button) { color: #fff !important; }
+body.gp-theme .gp-hero .gp-hero-text :is(h1 span, .gp-hero-eyebrow) { color: var(--hero-tint) !important; }
+body.gp-theme .gp-hero .gp-hero-text h1 { font-size: 2.7rem; }
+body.gp-theme .gp-hero .gp-btn-ghost, body.gp-theme .gp-hero .gp-btn-ghost i { background: transparent !important; color: #fff !important; border-color: #fff !important; }
+body.gp-theme .gp-hero .gp-btn-ghost:hover { background: rgba(255, 255, 255, .16) !important; }
+body.gp-theme .gp-hero :focus-visible { outline-color: #fff !important; }
+body.gp-theme .gp-hero .carousel :is(.carousel-control-prev, .carousel-control-next) { z-index: 3; bottom: 68px; left: auto; background: #fff !important; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+body.gp-theme .gp-hero .carousel .carousel-control-next { right: calc(max(0px, (100% - var(--container-max)) / 2) + 16px); }
+body.gp-theme .gp-hero .carousel .carousel-control-prev { right: calc(max(0px, (100% - var(--container-max)) / 2) + 204px); }
+body.gp-theme .gp-hero .carousel .carousel-indicators { z-index: 3; bottom: 76px; left: auto; right: calc(max(0px, (100% - var(--container-max)) / 2) + 72px); width: 120px; max-width: none; margin: 0; justify-content: center; transform: none; background: #fff !important; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
 @media (max-width: 991px) {
-    body.gp-theme .gp-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 20px; }
-    body.gp-theme .gp-hero .carousel-inner { min-height: 0; flex: none; height: 400px; }
+    /* photo on top, melting into the text below it: still one picture */
+    body.gp-theme .gp-hero.gp-hero.gp-hero { --ph: 380px; display: block; min-height: 0; padding: calc(var(--ph) - 24px) 20px 72px; }
+    body.gp-theme .gp-hero .carousel { bottom: auto; height: var(--ph); }
+    body.gp-theme .gp-hero .carousel-inner { left: 0; }
+    body.gp-theme .gp-hero .carousel::after, body.gp-theme .gp-hero .carousel:has(.gp-whole.active)::after { background: linear-gradient(180deg, rgba(var(--shade), 0) 62%, rgb(var(--shade)) 100%); }
+    body.gp-theme .gp-hero .carousel-item.gp-whole { padding: 12px 12px 76px; }
+    body.gp-theme .gp-hero .carousel :is(.carousel-control-prev, .carousel-control-next) { bottom: 32px; }
+    body.gp-theme .gp-hero .carousel .carousel-indicators { bottom: 40px; right: 72px; }
+    body.gp-theme .gp-hero .carousel .carousel-control-next { right: 16px; }
+    body.gp-theme .gp-hero .carousel .carousel-control-prev { right: 204px; }
 }
 @media (max-width: 767px) {
-    body.gp-theme .gp-hero .gp-hero-overlay { padding: 20px; }
-    body.gp-theme .gp-hero-text h1 { font-size: 1.9rem; }
-    body.gp-theme .gp-hero .carousel { padding: 8px 8px 60px; }
-    body.gp-theme .gp-hero .carousel-inner { height: 230px; }
+    body.gp-theme .gp-hero.gp-hero.gp-hero { --ph: 290px; padding: calc(var(--ph) - 12px) 16px 68px; }
+    body.gp-theme .gp-hero .gp-hero-text h1 { font-size: 2rem; }
 }
-body.gp-theme.dark .gp-hero .gp-hero-overlay, body.gp-theme.dark .gp-hero .carousel { background: #212850 !important; }
-body.gp-theme.dark .gp-hero .carousel :is(.carousel-control-prev, .carousel-control-next, .carousel-indicators) { background: #fff !important; }
