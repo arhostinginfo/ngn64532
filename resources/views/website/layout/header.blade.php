@@ -408,6 +408,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@700&family=Fira+Sans:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
     <link rel="stylesheet" href="{{ asset('asset/css/gp-theme.css') }}?v={{ @filemtime(public_path('asset/css/gp-theme.css')) }}">
+    <link rel="stylesheet" href="{{ asset('asset/css/gp-colors-orange.css') }}?v={{ @filemtime(public_path('asset/css/gp-colors-orange.css')) }}">
 </head>
 
 <body class="gp-theme">

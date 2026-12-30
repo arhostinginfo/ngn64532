@@ -1,0 +1,72 @@
+/* Light orange colours of the public website. Colours only: no sizes, fonts or layout.
+   Remove the <link> to this file in website/layout/header to go back to the navy colours.
+   Dark mode keeps its own dark colours, so everything is limited to :not(.dark). */
+body.gp-theme:not(.dark) {
+    --gp-navy-900: #FFE6CF;          /* large areas: hero, banner, footer */
+    --gp-navy-800: #A5470B;          /* solid buttons, numbers, table heads (white text) */
+    --gp-accent-btn: #BF520A;
+    --gp-accent-strong: #9A4208;
+    --gp-accent-soft: #FFEBDA;
+    --gp-indigo: #B04E0C;
+    --gp-indigo-soft: #FFF0E2;
+    --gp-bg: #FFF9F3;
+    --gp-heading: #55270A;
+    --gp-text: #3B2A1F;
+    --gp-muted: #6E5443;
+    --gp-border: #F6DFCB;
+    --gp-row: #FFFBF7;
+    --gp-input: #E6BF9F;
+    --gp-shadow: 0 4px 16px rgba(154, 66, 8, .08);
+}
+/* top bar */
+body.gp-theme:not(.dark) .utility-bar { background: #A5470B; }
+body.gp-theme:not(.dark) .gp-fontset #resetFont { color: #55270A; }
+/* header and menu */
+body.gp-theme:not(.dark) .gp-quick a, body.gp-theme:not(.dark) .gp-btn-line { border-color: #EFC7A6; }
+body.gp-theme:not(.dark) .gp-quick a:hover, body.gp-theme:not(.dark) .gp-quick a:hover i { color: #fff; }
+body.gp-theme:not(.dark) .gp-nav { box-shadow: 0 4px 14px rgba(154, 66, 8, .1); }
+/* hero */
+body.gp-theme:not(.dark) .gp-hero-overlay { background: linear-gradient(90deg, #FFE6CF 36%, rgba(255, 230, 207, .86) 47%, rgba(255, 230, 207, .22) 68%, transparent); }
+body.gp-theme:not(.dark) .gp-hero-text h1 { color: #55270A; }
+body.gp-theme:not(.dark) .gp-hero-text h1 span { color: #BA4F09; }
+body.gp-theme:not(.dark) .gp-hero-eyebrow { color: #9A4208; }
+body.gp-theme:not(.dark) .gp-hero-sub { color: #4A3324; }
+body.gp-theme:not(.dark) .gp-hero .gp-btn-light { background: #BF520A; color: #fff; }
+body.gp-theme:not(.dark) .gp-hero .gp-btn-light i { color: #fff; }
+body.gp-theme:not(.dark) .gp-hero .gp-btn-light:hover { background: #9A4208; }
+body.gp-theme:not(.dark) .gp-btn-ghost { background: #fff; border-color: #E0A173; color: #55270A; }
+body.gp-theme:not(.dark) .gp-btn-ghost:hover { background: #FFF0E2; }
+body.gp-theme:not(.dark) .gp-hero-link { color: #55270A; }
+body.gp-theme:not(.dark) .gp-slide-name { background: rgba(85, 39, 10, .8); }
+body.gp-theme:not(.dark) .gp-hero :is(.carousel-control-prev, .carousel-control-next), body.gp-theme:not(.dark) .gp-hero .carousel-indicators { background: rgba(140, 59, 8, .88); }
+body.gp-theme:not(.dark) .gp-hero .carousel-indicators [data-bs-target] { background: #FFD9B8; }
+body.gp-theme:not(.dark) .gp-hero .carousel-indicators .active { background: #fff; }
+/* cards */
+body.gp-theme:not(.dark) .gp-stats a { box-shadow: 0 10px 26px rgba(154, 66, 8, .13); }
+body.gp-theme:not(.dark) :is(.gp-service, .gp-member) { box-shadow: 0 4px 14px rgba(154, 66, 8, .07); }
+body.gp-theme:not(.dark) .gp-btn-navy:hover, body.gp-theme:not(.dark) .btn-primary:hover, body.gp-theme:not(.dark) .btn-primary:active { background-color: #803506 !important; border-color: #803506 !important; }
+body.gp-theme:not(.dark) .gp-team #committee_members { --team: #D9730F; --team-ink: #8A3B06; }
+body.gp-theme:not(.dark) .gp-team #officers_details { --team: #F0A35E; --team-ink: #8A3B06; }
+/* forms */
+body.gp-theme:not(.dark) :is(.form-control, .form-select):focus { border-color: #BF520A; box-shadow: 0 0 0 3px rgba(233, 130, 12, .25); }
+body.gp-theme:not(.dark) .gp-address { background: #FFE6CF; color: #3B2A1F; }
+body.gp-theme:not(.dark) .gp-address h3 { color: #55270A; }
+body.gp-theme:not(.dark) .gp-address i { color: #B04E0C; }
+/* page banner */
+body.gp-theme:not(.dark) .gp-banner { background-image: url("../images/gp-village-orange.svg"); color: #55270A; }
+body.gp-theme:not(.dark) .gp-banner::before { background: linear-gradient(90deg, #FFE6CF 40%, rgba(255, 230, 207, .45)); }
+body.gp-theme:not(.dark) .gp-banner h1 { color: #55270A; }
+body.gp-theme:not(.dark) .gp-banner p { color: #6B3A17; }
+/* footer */
+body.gp-theme:not(.dark) footer { color: #4A3324; }
+body.gp-theme:not(.dark) footer h5, body.gp-theme:not(.dark) .gp-foot-nav a, body.gp-theme:not(.dark) .gp-foot-nav a:hover { color: #55270A; }
+body.gp-theme:not(.dark) .gp-foot-nav i, body.gp-theme:not(.dark) .gp-foot-pills i { color: #B04E0C; }
+body.gp-theme:not(.dark) .gp-foot-pills span { background: #fff; }
+body.gp-theme:not(.dark) .gp-foot-emblem { filter: none; }
+body.gp-theme:not(.dark) .gp-copy { border-top-color: #EBC09C; }
+body.gp-theme:not(.dark) .gp-foot-art { background-image: url("../images/gp-village-orange.svg"); opacity: .6; }
+/* small screens: the text covers the whole photo, so the light layer must too */
+@media (max-width: 991.98px) {
+    body.gp-theme:not(.dark) .gp-hero-overlay { background: linear-gradient(90deg, rgba(255, 238, 222, .96), rgba(255, 238, 222, .88)); }
+    body.gp-theme:not(.dark) .gp-hero-text h1 span { color: #9A4208; }
+}
